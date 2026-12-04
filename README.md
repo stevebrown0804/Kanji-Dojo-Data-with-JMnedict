@@ -27,6 +27,28 @@ Download tasks:
 * ```./gradlew downloadYomichanJlptVocab```
 * TODO - replace all other bash scripts with gradle tasks
 
+## Build the database with JMnedict
+
+The Python 3 importer combines the existing version 15 SQLite database with
+JMnedict and writes `kanji-dojo-data-base-v17.sql`. Existing dictionary entries
+and their IDs carry forward. The generated SQLite database includes the indexes
+Kanji Dojo uses to load each word's details.
+
+The default inputs are stored in `parser_data/`.
+
+| Input | Source | SHA-256 |
+| --- | --- | --- |
+| `kanji-dojo-data-base-v15.sql` | [Kanji Dojo Data v15.0](https://github.com/syt0r/Kanji-Dojo-Data/releases/tag/v15.0) | `95971d78a2d0cd395f29bdaa2bed707dee2e2bea7f66dc4756c121be3bbb2732` |
+| `JMnedict-2026-12-03.xml.gz` | [JMnedict from the Electronic Dictionary Research and Development Group](https://www.edrdg.org/enamdict/enamdict_doc.html), December 3, 2026 version | `9badec7f1ef6b96b4ca55d69e92065ed14d22aafcb51b5fd488aa6f09b344ac9` |
+
+The default build can be run from the Data repository with
+`python import_jmnedict.py`. The `--base`, `--names` and `--output` options accept
+other paths. `--names` accepts compressed or uncompressed JMnedict XML.
+
+JMnedict is available under the [Electronic Dictionary Research and Development
+Group's dictionary license](https://www.edrdg.org/edrdg/newlic.html), including
+Creative Commons Attribution-ShareAlike 4.0 terms for the dictionary data.
+
 ### Data Sources and Credits
 
 * **KanjiVG**</br>
